@@ -1,5 +1,5 @@
 .wall-note-dialog{max-height:88dvh;overflow:auto}.wall-note-dialog select{width:100%;padding:9px;margin-top:7px;border:1px solid #ccc;background:#fff;color:#292b30;font:14px var(--font-ui)}.wall-image-preview{display:block;width:100%;height:145px;object-fit:contain;background:#f3f3f0;margin:10px 0}.wall-image-preview[hidden],.wall-project-preview[hidden]{display:none}.wall-project-preview{font:13px var(--font-ui);color:#5930f5}
-/* Page furniture stays outside the camera's field of view. */
+/* Studio header and controls */
 body[data-page-en="Home"] {
  --font-ui:Arial,"PingFang SC","Microsoft YaHei",sans-serif;
  --font-display:var(--font-ui);
@@ -28,33 +28,55 @@ body[data-page-en=Home] header nav a[aria-current=page]{color:var(--accent)}
 body[data-page-en=Home] header nav a[aria-current=page]:after{background:currentColor;height:2px}
 body[data-page-en=Home] .language{font-size:clamp(12px,1.17vw,18px)}
 body[data-page-en=Home] main{max-width:2100px;margin:auto;padding:0 2.45%}
-body[data-page-en=Home] .desk-section{margin:clamp(8px,1.1vw,22px) 0 0}
+body[data-page-en=Home] .desk-section{position:relative;margin:clamp(8px,1.1vw,22px) 0 0}
 body[data-page-en=Home] .desk-heading,.studio-tools{
+ position:absolute;inset:0 0 auto;z-index:2;pointer-events:none;
  display:flex;align-items:center;min-height:clamp(42px,3.45vw,58px);padding:0 1.9%;
- border:1px solid var(--line);font:400 clamp(11px,.96vw,15px)/1.7 var(--font-ui);
- color:var(--ink);letter-spacing:normal;
+ font:400 clamp(11px,.96vw,15px)/1.7 var(--font-ui);
+ border:0;background:none;color:white;letter-spacing:normal;
+ text-shadow:0 1px 3px rgba(20,14,10,.75),0 0 1px rgba(20,14,10,.55);
 }
+/* Feather the edges of the photograph without putting a panel behind the type. */
+.desk-heading::before,.studio-tools::before{
+ content:"";position:absolute;inset:0 0 auto;height:185%;z-index:-1;
+ background:linear-gradient(to bottom,rgba(26,19,14,.47),rgba(26,19,14,.26) 36%,rgba(26,19,14,.07) 70%,transparent);
+}
+.studio-tools::before{inset:auto 0 0;transform:rotate(180deg)}
+html[data-theme=night] :is(.desk-heading,.studio-tools)::before{opacity:.38}
 .desk-heading h2{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.desk-heading button,.studio-tools button{pointer-events:auto;text-shadow:inherit}
+.desk-heading button::before,.desk-heading button svg,.studio-tools button svg{filter:drop-shadow(0 1px 2px rgba(20,14,10,.6))}
 .desk-heading .theme-switch,.studio-tools button{
  position:static;display:inline-flex;align-items:center;gap:.72em;color:inherit;background:none;
  padding:0;font:inherit;letter-spacing:inherit;min-height:36px;white-space:nowrap;
 }
 .theme-switch:before{content:"";width:1em;height:1em;border-radius:50%;display:inline-block;box-shadow:-.32em .22em 0 .015em currentColor;transform:translate(0,-.18em)}
-html[data-theme=night] .theme-switch:before{box-shadow:0 0 0 1px,0 0 9px #ffdf9699;background:#ffdf96;color:#ffdf96;transform:scale(.75)}
-.studio-tools{gap:clamp(15px,3.6vw,70px)}
+html[data-theme=night] .theme-switch:before{box-shadow:0 0 0 1px,0 0 9px #ffffff80;background:currentColor;transform:scale(.75)}
+.studio-tools{
+ inset:auto 0 0;
+ display:grid;grid-template-columns:18% max-content 1fr max-content 18%;
+ justify-items:start;
+}
+.studio-tools button:focus-visible,.desk-heading button:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.studio-tools button:hover span,.desk-heading button:hover span{text-decoration:underline;text-underline-offset:.22em}
+@media(min-width:721px){
+ .studio-tools button svg{display:none}
+ .studio-tools .notes-edit{margin-left:clamp(22px,3vw,54px)}
+ .studio-tools button:last-child{justify-self:end}
+}
 .studio-tools button[hidden]{display:none}
 .studio-tools button svg,.desk-heading .theme-switch svg{width:1.25em;height:1.25em;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
 .desk-heading .theme-switch svg,.studio-help-compact{display:none}
 .studio-tools .intro-replay{position:static;color:inherit;font:inherit}
-.studio-tools .intro-replay:not(.intro-replay+.intro-replay){margin-left:auto}
-.studio-tools button:hover,.desk-heading button:hover{color:var(--accent)}
+.studio-tools button:hover,.desk-heading button:hover{color:white}
 .desk-intro-pending .studio-tools{opacity:0}
 body[data-page-en=Home] .desk-stage{
- height:auto;min-height:0;max-height:none;aspect-ratio:2.02;isolation:isolate;
- background:#dac5b0;border-inline:1px solid var(--line)
+ /* Leave room beneath the projected labels for the overlaid controls. */
+ width:100%;height:auto;min-height:min(39vw + 116px,940px);max-height:none;aspect-ratio:1.94;isolation:isolate;
+ background:#dac5b0;border:0
 }
 .desk-note{display:none}
-.desk-heading .studio-help{margin:0;min-width:0;text-wrap:balance;font:inherit;color:color-mix(in srgb,var(--ink) 76%,var(--bg));letter-spacing:inherit}
+.desk-heading .studio-help{margin:0;min-width:0;text-wrap:balance;font:inherit;color:inherit;letter-spacing:inherit}
 #desk-hotspots .desk-hotspot,#desk-hotspots .desk-hotspot.desk-hotspot-primary{
  border:0;background:var(--chip);padding:.26em .53em;gap:.48em;transform:none;
  display:inline-flex;align-items:center;font:400 clamp(11.7px,1.26vw,21.2px)/1.18 var(--font-ui);
@@ -72,7 +94,7 @@ body[data-page-en=Home] .desk-stage{
 .desk-heading .screen-toggle::before{content:"";width:10px;height:13px;border-inline:3px solid currentColor}
 .desk-heading .screen-toggle.is-paused::before{border:6px solid transparent;border-left:10px solid currentColor;width:0;height:0;transform:translateX(4px)}
 .desk-heading .screen-toggle[hidden]{display:none}
-.desk-heading .screen-toggle:hover{color:var(--accent)}
+.desk-heading .screen-toggle:hover::before{transform:scale(1.1)}
 .desk-heading .theme-switch{margin-left:0}
 .desk-heading .screen-toggle[hidden]+.theme-switch{margin-left:auto}
 body[data-page-en=Home] .home-projects{margin:clamp(40px,4.8vw,82px) auto 90px;max-width:none}
@@ -90,14 +112,14 @@ html[lang=zh-CN] .home-projects .section-heading #selected-title{font-family:"So
  body[data-page-en=Home] header{padding:18px 4%;gap:16px}
  body[data-page-en=Home] header nav{gap:3.25vw;font-size:10px}
  body[data-page-en=Home] .desk-stage{aspect-ratio:1.85}
- .studio-tools{gap:2.9vw}
+ body[data-page-en=Home] .desk-heading,.studio-tools{font-size:10px;padding-inline:1.15%}
  #desk-hotspots .desk-hotspot,#desk-hotspots .desk-hotspot.desk-hotspot-primary{font-size:10.6px;gap:.36em;padding:.28em .4em}
 }
 @media(max-width:720px){
  body[data-page-en=Home] header{flex-wrap:wrap;padding:18px 4% 12px}
  body[data-page-en=Home] header nav{order:3;width:100%;justify-content:space-between;font-size:11px}
  body[data-page-en=Home] .desk-heading{min-height:40px;padding:0 0 0 2.6%;gap:0}
- .desk-heading .studio-help{font-size:clamp(9.5px,2.56vw,10px);line-height:1.35;color:var(--muted);text-wrap:pretty}
+ .desk-heading .studio-help{font-size:clamp(9.5px,2.56vw,10px);line-height:1.35;text-wrap:pretty}
  .studio-help-wide,.desk-heading .theme-switch:before,.desk-heading .theme-switch span{display:none}
  .studio-help-compact{display:inline}
  .desk-heading .theme-switch,.desk-heading .screen-toggle{flex:none;width:40px;height:38px;justify-content:center;margin-right:0}
@@ -105,13 +127,13 @@ html[lang=zh-CN] .home-projects .section-heading #selected-title{font-family:"So
  .desk-heading .theme-switch svg{display:block;width:17px;height:17px}
  .theme-switch .to-day,html[data-theme=night] .theme-switch .to-night{display:none}
  html[data-theme=night] .theme-switch .to-day{display:block}
- .studio-tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:0}
+ body[data-page-en=Home] .desk-stage{min-height:calc(39vw + 136px)}
+ .studio-tools{grid-template-columns:16% 22% 24% 22% 16%;justify-items:stretch;padding:0}
  .studio-tools button{min-height:44px;justify-content:center;gap:0}
- .studio-tools button svg{width:19px;height:19px}
+ .studio-tools button svg{width:18px;height:18px}
  /* Keep the translated button names available to assistive technology. */
  .studio-tools button>span{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
- .studio-tools .intro-replay:not(.intro-replay+.intro-replay){margin-left:0}
- .studio-tools button:active,.desk-heading button:active{color:var(--accent)}
+ .studio-tools button:active,.desk-heading button:active{opacity:.72}
  .home-projects .section-heading #selected-title{font-size:clamp(23px,6.45vw,30px)}
 }
 @media(max-width:565px){

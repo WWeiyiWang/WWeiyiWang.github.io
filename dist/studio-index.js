@@ -15,7 +15,7 @@ function svg(parent,tag,attrs){
  for(const [key,val] of Object.entries(attrs))el.setAttribute(key,val);
  parent.append(el);return el;
 }
-export function annotate(stage,objects,hotbox){
+export function annotate(stage,objects,hotbox,tools){
  const rows=objects.slice().sort((a,b)=>a.userData.n-b.userData.n).map(g=>{
    const {key,el,n}=g.userData;
    hotbox.append(el);
@@ -33,7 +33,9 @@ export function annotate(stage,objects,hotbox){
  for(const {el} of rows)dimensions.observe(el);
  return (camera)=>{
   const w=stage.clientWidth,h=stage.clientHeight;
-  const id=[w,h,camera.zoom,...camera.position.toArray(),...camera.quaternion.toArray(),document.documentElement.lang].map(x=>typeof x==='number'?x.toFixed(4):x).join('/');
+  // Keep project links clear of the controls even after the visitor orbits the desk.
+  const labelBottom=h-(tools?.offsetHeight??4);
+  const id=[w,h,labelBottom,camera.zoom,...camera.position.toArray(),...camera.quaternion.toArray(),document.documentElement.lang].map(x=>typeof x==='number'?x.toFixed(4):x).join('/');
   if(last===id)return;
   last=id;
   const scale=h*camera.projectionMatrix.elements[5]/50;
@@ -56,8 +58,8 @@ export function annotate(stage,objects,hotbox){
     if(key==='laptop')left=Math.min(left,displayLeft-width-inset);
     if(key==='about')left=Math.max(left,displayRight+inset);
     left=THREE.MathUtils.clamp(left,4,w-width-4);
-    const flip=below?y+height+gap>h-4:y-height-gap<4;
-    const top=below!==flip?y+gap:y-height-gap;
+    const flip=below?y+height+gap>labelBottom:y-height-gap<4;
+    const top=Math.min(labelBottom-height,below!==flip?y+gap:y-height-gap);
     return {el,x,y,left,top,width,height};
   });
   const placed=[];
@@ -68,7 +70,7 @@ export function annotate(stage,objects,hotbox){
     if(off)continue;
     for(const a of placed){
      if(left<a.left+a.width+4 && left+width+4>a.left && b.top<a.top+a.height+3 && b.top+height+3>a.top)
-       b.top= a.top-height-5>0 && y<a.y ? a.top-height-5 : Math.min(h-height,a.top+a.height+5);
+       b.top= a.top-height-5>0 && (y<a.y||a.top+a.height+5+height>labelBottom) ? a.top-height-5 : a.top+a.height+5;
     }
     el.style.left=left+'px';el.style.top=b.top+'px';
     placed.push(b);

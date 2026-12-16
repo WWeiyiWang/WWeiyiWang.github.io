@@ -4,7 +4,7 @@ import {linenBreeze} from './studio-fabric.js';
 import {skyVisitor} from './studio-visitor.js';
 import {canopy} from './studio-canopy.js';
 import {finishObjects,tableShadows,monitorY} from './studio-objects.js';
-import {annotate,toolIcons} from './studio-index.js';
+import {annotate,toolIcons} from './studio-index.js?v=20261216-overlay';
 import {sceneDefaults,prepareLayout,applyLayout} from './scene-layout.js';
 import * as THREE from './vendor/three.module.min.js';
 import {sideLight,plaster as plasterFinish,oak,studioReflection} from './studio-light.js';
@@ -419,7 +419,7 @@ async function init(){
  const prototypePrint='/images/bamor/prototype-deployment.webp';
  const notes=[
   {text:'',image:prototypePrint,project:'bamor'},
-  {text:'',image:'/images/moon-village/cover.webp',project:'moon-village'},
+  {text:'',image:'/images/generic-traditional/cover.webp',project:'generic-traditional'},
   {text:'',image:'/images/digital-flora/cover.webp',project:'digital-flora'}
  ];
  // Earlier versions saved all three sheets even when only one was edited.
@@ -430,6 +430,7 @@ async function init(){
    if(!n||(!n.image&&['A thought in progress.','Look a little closer.','Things to try.'].includes(n.text)))return;
    if(!n.text){
     if(i===0&&n.image==='/images/rural-plug-in/cover.webp'&&n.project==='rural-plug-in')return;
+    if(i===1&&n.image==='/images/moon-village/cover.webp'&&n.project==='moon-village')return;
     if(i===2&&!n.project&&(!n.image||n.image==='/images/models/generic-traditional-slide-0.webp'))return;
    }
    notes[i]=n;
@@ -469,7 +470,7 @@ async function init(){
  noteDialog.querySelector('.note-save').addEventListener('click',()=>{notes[editingNote].text=noteInput.value;notes[editingNote].project=projectSelect.value||null;notes[editingNote].image=pendingWallImage;paintNote(editingNote);saveNotes();});
  noteDialog.querySelector('.note-clear').addEventListener('click',()=>{notes[editingNote].image=null;pendingWallImage=null;paintNote(editingNote);saveNotes();syncWallEditor();});
  noteDialog.querySelector('input').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>10000000){noteStatus.textContent=say('Choose JPG / PNG / WebP under 10 MB.','请选择小于 10 MB 的 JPG、PNG 或 WebP。');return;}const index=editingNote,url=URL.createObjectURL(file);try{const im=new Image();im.src=url;await im.decode();const c=document.createElement('canvas');c.width=c.height=384;const ctx=c.getContext('2d'),side=Math.min(im.width,im.height);ctx.drawImage(im,(im.width-side)/2,(im.height-side)/2,side,side,0,0,384,384);notes[index].image=c.toDataURL('image/jpeg',.85);paintNote(index);saveNotes();syncWallEditor();}catch{noteStatus.textContent=say('Could not open image.','无法读取图片。');}finally{URL.revokeObjectURL(url);e.target.value='';}});
- const noteEdit=document.createElement('button');noteEdit.className='notes-edit';noteEdit.innerHTML='<span data-en="Wall notes ↗︎" data-zh="编辑便签 ↗︎">'+say('Wall notes ↗︎','编辑便签 ↗︎')+'</span>';stage.append(noteEdit);noteEdit.addEventListener('click',()=>openNote(0));
+ const noteEdit=document.createElement('button');noteEdit.className='notes-edit';noteEdit.innerHTML='<span data-en="Wall notes" data-zh="编辑便签">'+say('Wall notes','编辑便签')+'</span>';stage.append(noteEdit);noteEdit.addEventListener('click',()=>openNote(0));
  windowPlane.userData.action='window';
 
  const laptopGlow=new THREE.PointLight('#bacfea',0,1.8,2);laptopGlow.position.set(-1.31,.95,1.0);root.add(laptopGlow);
@@ -632,7 +633,7 @@ async function init(){
   import('./scene-editor.js').then(({mountSceneEditor})=>sceneEditor=mountSceneEditor(THREE,layoutEntries,{canvas,camera,scene})).catch(console.error);
  }
 
- const drawIndex=annotate(stage,objects,hotbox);
+ const drawIndex=annotate(stage,objects,hotbox,studioTools);
  let lastFrame=0,activeUntil=0,sunrise=null;
  function wake(){activeUntil=performance.now()+1500}
  for(const event of ['pointerdown','pointermove','wheel','click','input','keydown'])document.addEventListener(event,wake,{passive:true});
