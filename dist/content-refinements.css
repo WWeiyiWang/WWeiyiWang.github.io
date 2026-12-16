@@ -27,3 +27,7 @@
 .experiment-preview img{width:100%;height:100%;object-fit:cover}
 .experiment-list h2{font-size:28px;margin-top:12px}
 @media(max-width:600px){.experiment-list article{grid-template-columns:120px minmax(0,1fr);gap:20px}.experiment-list h2{font-size:22px}}
+/* Arrival from the writing display. Keep the year below the fixed masthead. */
+.writing-list article[id]{scroll-margin-top:104px}
+.writing-list article:target .eyebrow::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:7px;background:var(--accent,#5046de);vertical-align:2px}
+@media(max-width:1000px){.writing-list article[id]{scroll-margin-top:144px}}

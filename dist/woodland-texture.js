@@ -14,11 +14,25 @@ export function woodlandTexture(){
    g.strokeStyle='#52655b';g.lineWidth=.8;g.beginPath();g.moveTo(x,990);g.quadraticCurveTo(x+12,650,x,y+40);g.moveTo(x+3,y+200);g.quadraticCurveTo(x-25,y+130,x-r*.42,y+80);g.stroke();
   }
  }
+ // Distant branch silhouettes and clusters of backlit leaves.
+ for(let j=0;j<14;j++){
+  const x=j*120+random()*80,top=180+random()*290;
+  g.strokeStyle='#365752';g.globalAlpha=.35;g.lineWidth=6+random()*10;
+  g.beginPath();g.moveTo(x,930);g.quadraticCurveTo(x-25,620,x,top);g.stroke();
+  for(let n=0;n<9;n++){
+   const a=x+(random()-.5)*290,b=top+random()*210;
+   g.lineWidth=2.5;g.beginPath();g.moveTo(x-9,b+125);g.quadraticCurveTo(x,b+45,a,b);g.stroke();
+   for(let k=0;k<48;k++){
+    g.fillStyle=['#b2cba5','#486f62','#d4deae','#658775'][k%4];g.globalAlpha=.27;
+    g.beginPath();g.ellipse(a+random()*116-58,b+random()*70-35,5+random()*15,4+random()*7,random()*3,0,Math.PI*2);g.fill();
+   }
+  }
+ }
  g.globalAlpha=.4;g.fillStyle='#c8cfac';g.beginPath();g.moveTo(0,820);g.quadraticCurveTo(800,710,1600,850);g.lineTo(1600,1000);g.lineTo(0,1000);g.fill();
  g.globalAlpha=.055;for(let i=0;i<14000;i++){g.fillStyle=i%2?'#ffffff':'#4f6555';g.fillRect(random()*1600,random()*1000,1,1);}g.globalAlpha=1;
  // Soften only the distant woodland once; foreground geometry stays crisp.
  const softened=document.createElement('canvas');softened.width=c.width;softened.height=c.height;
  const soft=softened.getContext('2d');soft.fillStyle='#dce1cf';soft.fillRect(0,0,c.width,c.height);
- soft.filter='blur(8px)';soft.drawImage(c,-16,-10,c.width+32,c.height+20);
+ soft.filter='blur(3px)';soft.drawImage(c,-16,-10,c.width+32,c.height+20);
  const tx=new THREE.CanvasTexture(softened);tx.colorSpace=THREE.SRGBColorSpace;return tx;
 }

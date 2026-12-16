@@ -21,7 +21,6 @@ header>.wordmark{font-size:45px;line-height:1.1;letter-spacing:.035em}@media(max
 /* Curated object colour; cobalt reserved for interaction. */
 :root{--accent:#2854b8}.desk-stage{background:#f2f0eb}.desk-stage .flower-edit,.desk-stage .plant-edit,.desk-stage .window-edit{background:#f2f0ebdc}.desk-hotspot .spot-number{color:#61656d}.desk-hotspot:hover .spot-number,.desk-hotspot:focus-visible .spot-number,.desk-hotspot.is-active .spot-number{color:var(--accent);border-color:var(--accent)}.desk-hotspot:hover,.desk-hotspot:focus-visible,.desk-hotspot.is-active{color:var(--accent)}.home-projects .section-heading>span,.image-cross,.publication-link{color:var(--ink)}.publication-link:hover{color:var(--accent)}
 
-.window-visitor{position:absolute;pointer-events:none;overflow:hidden;z-index:1}.window-visitor svg{position:absolute;width:24px;height:12px;top:40%;left:-28px;animation:window-fly 5s linear forwards}@keyframes window-fly{to{transform:translateX(calc(var(--flight) + 56px))}}@media(prefers-reduced-motion:reduce){.window-visitor{display:none}}
 
 /* Dusty material palette. */
 :root{--accent:#596d86}.desk-stage{background:#f2f0ea}.desk-stage .flower-edit,.desk-stage .window-edit{background:#f2f0eadc}.desk-stage #edit-plant{display:none}
@@ -40,7 +39,7 @@ header nav a[aria-current=page]{color:#5930F5}header nav a[aria-current=page]:af
 
 .wall-note-dialog{border:1px solid #ddd;padding:30px;width:min(440px,90vw);color:#292b30;background:white}.wall-note-dialog::backdrop{background:#0004}.wall-note-dialog h2{font:24px var(--font-ui);margin-bottom:22px}.wall-note-dialog label{display:block;margin:15px 0;font:14px var(--font-ui)}.wall-note-dialog textarea,.wall-note-dialog input{display:block;width:100%;margin-top:10px}.wall-note-dialog textarea{font:16px var(--font-ui);padding:10px}.wall-note-dialog button{cursor:pointer;padding:7px;color:#5930f5;background:white;border:1px solid #ddd}.wall-note-dialog .note-close{float:right;border:0}.note-help,.note-status{font-size:12px;color:#777}.desk-stage .notes-edit{position:absolute;bottom:20px;left:160px;font-size:10px;color:#686d79;background:#ffffffdc;padding:8px}@media(max-width:760px){.desk-stage .notes-edit{left:110px;bottom:35px;font-size:9px}}
 
-.view-controls{display:flex;align-items:center;gap:14px;font:11px var(--font-ui)}.view-controls button{font:inherit;border:0;background:none;color:var(--muted);cursor:pointer;padding:6px 2px}.view-controls button:hover,.view-controls button:focus{color:var(--accent)}.window-visitor svg{width:4%;min-width:18px;height:auto}.window-visitor.reverse svg{animation-direction:reverse}.window-visitor.night svg path:first-child,.window-visitor.night svg ellipse{fill:#293b53}.window-visitor.night svg path:last-child{stroke:#84b5c8}@keyframes window-fly{to{transform:translate3d(calc(var(--flight) + 56px),0,0)}}@media(prefers-reduced-motion:reduce){.window-visitor{display:block}.window-visitor svg{animation:none;left:25%;opacity:.8}}
+.view-controls{display:flex;align-items:center;gap:14px;font:11px var(--font-ui)}.view-controls button{font:inherit;border:0;background:none;color:var(--muted);cursor:pointer;padding:6px 2px}.view-controls button:hover,.view-controls button:focus{color:var(--accent)}
 
 /* Whole-site day/night theme. */
 :root{--page-bg:#fff;--wall-color:#f2f0ea}
@@ -60,13 +59,6 @@ body,header{background:var(--page-bg);color:var(--ink);transition:background-col
 
 .desk-stage .theme-switch{position:absolute;top:18px;right:22px;padding:8px 10px;font:12px var(--font-ui);color:var(--ink);background:var(--page-bg);border:1px solid var(--line);cursor:pointer;z-index:3}.desk-stage .theme-switch:hover{color:var(--accent)}.theme-switch:disabled{opacity:.6}@media(max-width:760px){.desk-stage .theme-switch{top:12px;right:12px;font-size:11px}}
 
-/* Stable overlay host: only the UFO child is created or animated. */
-.window-visitor{contain:layout paint style;pointer-events:none;background:transparent;transition:none;animation:none}
-.ufo-flight{position:absolute;inset:0;pointer-events:none}
-.ufo-flight.reverse svg{animation-direction:reverse}
-.ufo-flight.night svg path:first-child,.ufo-flight.night svg ellipse{fill:#293b53}
-.ufo-flight.night svg path:last-child{stroke:#84b5c8}
-.ufo-flight svg{will-change:transform}
 #desk-canvas{-webkit-tap-highlight-color:transparent}
 
 /* Shared typography hierarchy: two families, no component-specific typefaces. */
@@ -99,10 +91,3 @@ h2,h3,h4,strong,b{font-weight:var(--weight-semibold)}
 .writing-content .writing-video{display:block;width:180px;max-width:100%;height:120px;object-fit:contain;margin-top:24px;background:transparent}.about-profile .prose + .prose{margin-top:1.85em}
 
 .collection-sort{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin:0 0 24px;font:400 13px var(--font-ui);color:var(--muted)}.collection-sort select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:0;padding:8px 28px 8px 10px;max-width:100%}.collection-sort select:focus-visible{outline:2px solid #5930F5;outline-offset:3px}
-
-/* Environment controls share the scene without intercepting drag or object links. */
-.desk-environments{position:absolute;top:16px;left:16px;z-index:5;display:flex;gap:3px;padding:3px;background:var(--bg,#fff);color:var(--text,#343638)}
-.desk-environments button{font:400 12px var(--font-ui,Arial);color:inherit;background:none;border:0;border-bottom:1px solid transparent;padding:7px 8px;cursor:pointer}
-.desk-environments button[aria-pressed=true]{border-bottom-color:currentColor}
-.desk-environments button:focus-visible{outline:2px solid #796496;outline-offset:2px}
-@media(max-width:760px){.desk-environments{top:12px;left:10px;max-width:calc(100% - 125px);flex-wrap:wrap}.desk-environments button{font-size:10px;padding:6px 4px}}
